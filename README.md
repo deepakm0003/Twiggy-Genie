@@ -209,7 +209,7 @@ All **16 integration test groups passed**, covering real MCP schemas/auth, accou
 | Bonus voice | browser Web Speech API input + optional spoken replies; needs supported browser |
 | Bonus Hinglish | basic terms like haan, bina, teekha, jaldi, se kam; not comprehensive |
 | Bonus time-of-day | contextual meal suggestion in IST |
-| Public repo / deployed live link | **to be completed with the submitter's GitHub and hosting account** |
+| Public repo / deployed live link | [GitHub](https://github.com/deepakm0003/Twiggy-Genie) / [Live app](https://twiggy-genie-zko8.onrender.com) |
 
 The web app was opened in a desktop cloud browser. The Spicy & quick suggestion produced a ₹272 cart and a 22-minute ETA through four MCP calls. Testing stopped at confirmation. Mobile, voice and the final hosted service still need verification.
 
