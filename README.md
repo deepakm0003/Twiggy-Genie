@@ -219,7 +219,7 @@ Close older local Genie processes. Extract the project and double-click **Start 
 
 ## Deployment
 
-Run as **one Python process/instance** with an HTTPS reverse proxy and a persistent SQLite volume (SQLite WAL requires a local writable filesystem). The repository includes a Dockerfile, health check, Render Blueprint with persistent disk, and GitHub Actions integration tests. A paid/always-on instance or reliable persistent-volume host is recommended for the contest's stay-up-until-31-Jan requirement.
+Run as **one Python process/instance** with an HTTPS reverse proxy and a persistent SQLite volume (SQLite WAL requires a local writable filesystem). The repository includes a Dockerfile, health check, Render Blueprint for a free web service, and GitHub Actions integration tests. The free service has no persistent disk: it sleeps after 15 minutes without traffic, takes about a minute to wake, and loses accounts, carts and orders on each restart, redeploy or sleep. The dataset is unaffected. For always-on hosting with saved data, use a paid instance with a disk and set `DATABASE_PATH` to a file on it.
 
 ### Docker
 
@@ -237,9 +237,9 @@ Render supplies the public origin through `RENDER_EXTERNAL_URL`. For a custom do
 ### Public repo + hosted service
 
 1. Use [deepakm0003/Twiggy-Genie](https://github.com/deepakm0003/Twiggy-Genie). The repository root should contain render.yaml, requirements.txt and run.py.
-2. In Render, select New → Blueprint and connect this repository. Review the estimated cost before applying. The Blueprint requests one paid Starter instance and a 1 GB persistent disk at /var/data. It serves the web interface, commerce API and MCP on one HTTPS origin.
+2. In Render, select New → Blueprint and connect this repository. The Blueprint requests one free instance without a disk. It serves the web interface, commerce API and MCP on one HTTPS origin.
 3. Verify /health first. The default deployment runs offline. To enable Groq, add LLM_API_KEY as a secret in the Render service environment. The Blueprint selects openai/gpt-oss-20b. Verify model availability and update the token prices for your account. Eligible search messages are then sent to Groq. Never place the key in Git, the frontend or a screenshot. Remove it to return to offline mode.
-4. Open the public URL in a private browser window. Test sign-up, order preview, quantity changes, confirmation, tracking and a group invitation. Verify that a restart retains your test order.
+4. Open the public URL in a private browser window. Test sign-up, order preview, quantity changes, confirmation, tracking and a group invitation. On the free plan, test accounts and orders disappear after a restart or sleep.
 5. From the project directory, run the commands below after replacing HOST with your Render hostname. The tests create simulated users and orders. Check the planner fields for llm, fallback or offline when comparing deployments.
 
 ```bash
