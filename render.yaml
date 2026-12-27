@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_PATH
+        value: /var/data/twiggy.sqlite3
+      # Set LLM_API_KEY in the Render dashboard only when enabling Groq.
+      - key: LLM_MODEL
+        value: openai/gpt-oss-20b
+      - key: LLM_INPUT_PRICE
+        value: "0.17"
+      - key: LLM_OUTPUT_PRICE
+        value: "0.36"
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+    disk:
+      name: twiggy-db
+      mountPath: /var/data
+      sizeGB: 1

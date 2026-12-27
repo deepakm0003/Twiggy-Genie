@@ -1,0 +1,36 @@
+name: Integration tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: node --check static/app.js && node --check static/group.js
+      - name: Verify local MCP, public requests and synthetic carts
+        env:
+          DATABASE_PATH: /tmp/twiggy-ci.sqlite3
+          LLM_API_KEY: ""
+        run: |
+          python run.py --host 127.0.0.1 > /tmp/genie.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health
+          python scripts/mcp_smoke.py --url http://127.0.0.1:8000
+          python scripts/evaluate.py --output /tmp/public.json
+          python - <<'PY'
+          import json
+          report = json.load(open("/tmp/public.json"))
+          assert len(report["results"]) == 40
+          assert report["summary"]["constraint_violations"] == 0
+          assert report["summary"]["successful"] >= 35
+          for result in report["results"]:
+              assert result["success"] or result["safe_catalogue_abstention"], result
+          PY
+          python scripts/stress.py --output /tmp/stress.json

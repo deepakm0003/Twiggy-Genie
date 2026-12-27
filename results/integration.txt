@@ -1,0 +1,21 @@
+test_agent_multiturn_and_lifecycle (test_integration.Integration.test_agent_multiturn_and_lifecycle) ... ok
+test_auth_and_tool_contract (test_integration.Integration.test_auth_and_tool_contract) ... ok
+test_batch_rejection_leaves_cart_intact (test_integration.Integration.test_batch_rejection_leaves_cart_intact) ... ok
+test_budget_and_high_value_confirmation (test_integration.Integration.test_budget_and_high_value_confirmation) ... ok
+test_catalogue_gaps_require_a_new_choice (test_integration.Integration.test_catalogue_gaps_require_a_new_choice) ... ok
+test_checkout_binding_replay_and_isolation (test_integration.Integration.test_checkout_binding_replay_and_isolation) ... ok
+test_constraints_survive_successive_turns (test_integration.Integration.test_constraints_survive_successive_turns) ... ok
+test_failed_edit_disarms_previous_consent (test_integration.Integration.test_failed_edit_disarms_previous_consent) ... ok
+test_filters_and_injection (test_integration.Integration.test_filters_and_injection) ... ok
+test_group_capability_scoped (test_integration.Integration.test_group_capability_scoped) ... ok
+test_hard_guardrails (test_integration.Integration.test_hard_guardrails) ... ok
+test_multi_item_and_no_partial_addition (test_integration.Integration.test_multi_item_and_no_partial_addition) ... ok
+test_original_four_regressions (test_integration.Integration.test_original_four_regressions) ... ok
+test_quantity_control_and_negation (test_integration.Integration.test_quantity_control_and_negation) ... ok
+test_signup_login_and_profile (test_integration.Integration.test_signup_login_and_profile) ... ok
+test_unknown_request_keeps_constraints_for_follow_up (test_integration.Integration.test_unknown_request_keeps_constraints_for_follow_up) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 12.155s
+
+OK

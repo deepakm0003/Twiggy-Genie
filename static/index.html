@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f37"><title>Twiggy Genie — Food, sorted.</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="topbar">
+ <a class="brand" href="/" aria-label="Twiggy Genie home"><span class="brandmark">✳</span><span>Twiggy<span class="brandaccent">Genie</span><small>FOOD, SORTED.</small></span></a>
+ <button class="location-button" id="locationBtn"><span class="location-dot">⌖</span><span><small>DELIVER TO</small><strong id="cityLabel">Bengaluru</strong></span><span class="chevron">⌄</span></button>
+ <div class="header-actions"><span class="status" id="mcpStatus"><span></span>Connecting</span><button id="accountBtn" class="account-button"><span class="avatar">G</span><span id="accountLabel">Guest</span><span class="chevron">⌄</span></button></div>
+</header>
+<main class="layout">
+ <aside class="side">
+  <div class="side-top"><div class="mini-label">YOUR WORKSPACE</div><button id="newChat" class="new-chat"><span>＋</span> New conversation</button></div>
+  <div class="side-section"><div class="mini-label">YOUR FOOD PROFILE <button id="editProfile" class="icon-button" aria-label="Edit profile">↗</button></div>
+   <div class="profile-card"><div class="profile-line"><span class="profile-icon">♧</span><div><small>Diet</small><strong id="dietLabel">Vegetarian</strong></div></div><div class="profile-line"><span class="profile-icon">!</span><div><small>Allergies</small><strong id="allergyLabel">None selected</strong></div></div><div class="profile-line"><span class="profile-icon">₹</span><div><small>Default budget</small><strong id="budgetLabel">₹500</strong></div></div></div>
+  </div>
+  <div class="side-section"><div class="mini-label">CONNECT GENIE</div><button class="side-link" id="mcpBtn"><span class="link-icon">⌘</span><div><strong>MCP connection</strong><small>Use any AI assistant</small></div><span>›</span></button><button class="side-link" id="groupBtn"><span class="link-icon">⊕</span><div><strong>Group order</strong><small>Invite friends to add food</small></div><span>›</span></button><button class="side-link" id="historyBtn"><span class="link-icon">◷</span><div><strong>Order history</strong><small>Track or reorder</small></div><span>›</span></button></div>
+  <div class="safe-note"><span>◇</span><p><strong>Safe by design</strong><br>Your diet and allergens are checked on every cart update.</p></div>
+ </aside>
+ <section class="chat-area">
+  <div class="chat-header"><div class="chat-title"><span class="live-dot"></span><strong>Genie</strong><span class="subtle">Your food assistant</span></div><button class="ghost" id="toggleTools">⌘ <span>Tool trace</span></button></div>
+  <div id="messages" class="messages">
+   <div class="welcome" id="welcome"><div class="hero-mark">✳</div><p class="eyebrow">YOUR FOOD WISH, GRANTED.</p><h1>What are you<br>craving today?</h1><p>Tell me what you want to eat — or give me a budget, mood, and time. I’ll find something that fits.</p>
+    <div class="suggestions">
+     <button class="suggestion" data-prompt="Find something spicy under ₹300 that arrives in 30 minutes"><span class="suggestion-icon red">♨</span><div><strong>Spicy & quick</strong><small>Under ₹300 · 30 minutes</small></div><span class="arrow">↗</span></button>
+     <button class="suggestion" data-prompt="Get me a light healthy lunch under ₹250"><span class="suggestion-icon green">♧</span><div><strong>Light & healthy</strong><small>Lunch under ₹250</small></div><span class="arrow">↗</span></button>
+     <button class="suggestion" data-prompt="Find a dessert under ₹150"><span class="suggestion-icon gold">✦</span><div><strong>Something sweet</strong><small>Dessert under ₹150</small></div><span class="arrow">↗</span></button>
+     <button class="suggestion" data-prompt="Order my usual"><span class="suggestion-icon blue">↻</span><div><strong>My usual</strong><small>Reorder a previous meal</small></div><span class="arrow">↗</span></button>
+    </div>
+   </div>
+  </div>
+  <div id="composer" class="composer"><div class="input-box"><textarea id="messageInput" placeholder="Ask Genie to find or order food…" rows="1" maxlength="2000" aria-label="Message Genie"></textarea><button id="micBtn" class="mic-button" title="Voice input" aria-label="Voice input">♩</button><button id="sendBtn" class="send-button" aria-label="Send message">↑</button></div><div class="composer-foot"><span>◇ Genie never places an order without your confirmation.</span><button id="speechBtn" class="text-button">Sound off</button></div></div>
+ </section>
+ <aside class="cart-pane" id="cartPane">
+  <div class="cart-header"><div><p class="eyebrow">YOUR ORDER</p><h2>Cart <span id="cartCount">0</span></h2></div><button class="ghost" id="clearCart" disabled>Clear</button></div>
+  <div id="cartContent" class="cart-content"><div class="empty-cart"><div class="bag-icon">♧</div><h3>Your cart is empty</h3><p>Find your next meal with Genie. Your items will appear here.</p></div></div>
+  <div id="cartSummary" class="cart-summary"><div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><div class="summary-row"><span>Delivery estimate</span><strong id="cartEta">—</strong></div><div class="divider"></div><div class="total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div><div id="budgetNotice" class="budget-notice"></div><button id="reviewBtn" class="primary" disabled>Review order <span>→</span></button><p class="cart-caption">No payment is collected. This is a simulated order.</p></div>
+  <div id="tracking" class="tracking hidden"></div>
+ </aside>
+</main>
+<div class="toast hidden" id="toast" role="status"></div>
+<div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header><div><p class="eyebrow" id="modalEyebrow">TWIGGY GENIE</p><h2 id="modalTitle">Your profile</h2></div><button id="closeModal" class="close-button" aria-label="Close">×</button></header><div id="modalBody"></div></section></div>
+<script defer src="/static/app.js"></script>
+</body></html>
